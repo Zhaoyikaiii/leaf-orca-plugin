@@ -2,6 +2,14 @@
 
 Give an Orca agent access to a Leaf Markdown vault. Agents can search notes, read task context, record evidence, and hand a task to another open agent.
 
+## Review a task in Orca
+
+Open a workspace and choose **Leaf 审批** (the checkmark) in the right sidebar. Select a pending approval to read its form and evidence. The panel includes evidence attached directly to the task, even when a later review is missing from the original form. The most recent evidence appears first. Expand **复核全文** to inspect its recorded output.
+
+Click **通过** to record your decision. The panel immediately queries Leaf for **可开始任务**. In the sample vault, approving `APR-DEMO-01` completes `DEMO-01` and makes `DEMO-02` available to start. If the bound vault, approval or review material changed while the panel was open, refresh and review the current evidence before submitting.
+
+The panel uses a trusted worker to run the local Leaf CLI against the same vault as the agent tools. Install a CLI that supports `leaf --bound-vault task review` and `leaf task approve --review-revision`. Only pressing **通过** in the panel submits a decision.
+
 ## Read a handoff
 
 After [installing the plugin](#install) and binding the [Leaf sample vault](https://github.com/Zhaoyikaiii/leaf#pick-up-a-task), open an Orca agent in another workspace and try this prompt.
